@@ -28,14 +28,14 @@
                         </li>
             
                         <li class="nav-item mb-3">
-                            <a href="customers.php" class="text-decoration-none text-white">
+                            <a href="<?= BASE_URL ?>customercontroller" class="text-decoration-none text-white">
                                 <i class="bi bi-people-fill me-2"></i>
                                 Customers
                             </a>
                         </li>
 
                         <li class="nav-item mb-3">
-                            <a href="staffs.php" class="text-decoration-none text-white">
+                            <a href="<?= BASE_URL ?>staffcontroller" class="text-decoration-none text-white">
                                 <i class="bi bi-person-badge-fill me-2"></i>
                                 Staffs
                             </a>
