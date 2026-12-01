@@ -15,7 +15,7 @@ ob_start();
             <div class="col">
                 <h5 class="mb-0">
                     <i class="bi bi-pencil-square text-primary me-2"></i>
-                    Product Form
+                    <?php echo isset($aproduct) ? 'Edit Product' : 'Product Form'; ?>
                 </h5>
                 <small class="text-muted">Fill in the details of a product</small>
             </div>
@@ -26,69 +26,92 @@ ob_start();
 
         <hr>
 
-        <form action="" method="post" class="needs-validation" novalidate>
+        <form action="<?= BASE_URL ?>productcontroller/<?= isset($aproduct) ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
+            <?php if (isset($aproduct)): ?>
+                <input type="hidden" name="original_product_num" value="<?php echo htmlspecialchars($aproduct['fld_product_num']); ?>">
+            <?php endif; ?>
             <div class="row g-3">
                 <div class="col-md-3">
                     <label for="pid" class="form-label">Product ID <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="product_num" id="pid" type="text" class="form-control" placeholder="Enter Product ID" value="" required>
+                    <input name="product_num" id="pid" type="text" class="form-control" placeholder="Enter Product ID" value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_num']) : ''; ?>" required>
                 </div>
                 <div class="col-md-3">
                     <label for="name" class="form-label">Name <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="product_name" id="name" type="text" class="form-control" placeholder="Enter Product Name" value="" required>
+                    <input name="product_name" id="name" type="text" class="form-control" placeholder="Enter Product Name" value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_name']) : ''; ?>" required>
                 </div>
                 <div class="col-md-3">
                     <label for="price" class="form-label">Price <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="product_price" id="price" type="number" class="form-control" placeholder="Enter Price" value="" required min="0" step="0.01">
+                    <input name="product_price" id="price" type="number" class="form-control" placeholder="Enter Price" value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_price']) : ''; ?>" required min="0" step="0.01">
                 </div>
                 <div class="col-md-3">
                     <label for="brand" class="form-label">Brand <span class="text-danger" aria-hidden="true">*</span></label>
+                    <?php
+                    $brands = ['SleepWell', 'DreamCloud', 'SnugHaven', 'CloudComfort'];
+                    $selectedBrand = $aproduct['fld_product_brand'] ?? '';
+                    ?>
+
                     <select name="product_brand" id="brand" class="form-select" required>
                         <option value="">Select Brand</option>
-                        <option value="SleepWell">SleepWell</option>
-                        <option value="DreamCloud">DreamCloud</option>
-                        <option value="SnugHaven">SnugHaven</option>
-                        <option value="CloudComfort">CloudComfort</option>
+
+                        <?php foreach ($brands as $brand): ?>
+                            <option value="<?= htmlspecialchars($brand) ?>" <?= $selectedBrand === $brand ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($brand) ?>
+                            </option>
+                        <?php endforeach; ?>
                     </select>
                 </div>
 
                 <div class="col-md-3">
                     <label for="product_color" class="form-label">Color <span class="text-danger" aria-hidden="true">*</span></label>
+                    <?php
+                    $colors = ['Grey', 'Beige', 'Pink', 'Blue', 'Lavender'];
+                    $selectedColor = $aproduct['fld_product_color'] ?? '';
+                    ?>
+
                     <select name="product_color" id="product_color" class="form-select" required>
                         <option value="">Select Color</option>
-                        <option value="Grey">Grey</option>
-                        <option value="Beige">Beige</option>
-                        <option value="Pink">Pink</option>
-                        <option value="Blue">Blue</option>
-                        <option value="Lavender">Lavender</option>
+
+                        <?php foreach ($colors as $color): ?>
+                            <option value="<?= htmlspecialchars($color) ?>" <?= $selectedColor === $color ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($color) ?>
+                            </option>
+                        <?php endforeach; ?>
                     </select>
                 </div>
 
                 <div class="col-md-3">
                     <label for="product_weight" class="form-label">Weight <span class="text-danger" aria-hidden="true">*</span></label>
+                    <?php
+                    $weights = ['3kg', '5kg', '7kg', '9kg'];
+                    $selectedWeight = $aproduct['fld_product_weight'] ?? '';
+                    ?>
+
                     <select name="product_weight" id="product_weight" class="form-select" required>
                         <option value="">Select Weight</option>
-                        <option value="3kg">3kg</option>
-                        <option value="5kg">5kg</option>
-                        <option value="7kg">7kg</option>
-                        <option value="9kg">9kg</option>
+
+                        <?php foreach ($weights as $weight): ?>
+                            <option value="<?= htmlspecialchars($weight) ?>" <?= $selectedWeight === $weight ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($weight) ?>
+                            </option>
+                        <?php endforeach; ?>
                     </select>
                 </div>
 
                 <div class="col-md-3">
                     <label for="quantity" class="form-label">Quantity <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="product_quantity" id="quantity" type="number" class="form-control" placeholder="Enter Quantity" value="" required min="0">
+                    <input name="product_quantity" id="quantity" type="number" class="form-control" placeholder="Enter Quantity" value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_quantity']) : ''; ?>" required min="0">
                 </div>
                 <div class="col-md-3">
                     <label for="product_image" class="form-label">Image</label>
-                    <input name="product_image" id="product_image" type="text" class="form-control" placeholder="Enter image filename" value="">
+                    <input name="product_image" id="product_image" type="text" class="form-control" placeholder="Enter image filename" value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_image']) : ''; ?>">
                 </div>
             </div>
 
             <hr class="mt-4 mb-3">
 
             <div>
-                <button type="submit" name="create" class="btn btn-primary">
-                    <i class="bi bi-save me-1"></i>Create
+                <button type="submit" name="<?= isset($aproduct) ? 'update' : 'create' ?>" class="btn btn-primary">
+                    <i class="bi bi-save me-1"></i><?= isset($aproduct) ? 'Update' : 'Create' ?>
                 </button>
                 <button type="reset" class="btn btn-secondary">
                     <i class="bi bi-arrow-counterclockwise me-1"></i>Clear
@@ -109,7 +132,7 @@ ob_start();
                 <small class="text-muted">View and manage all products in the inventory</small>
             </div>
             <div class="col-auto">
-                <span class="badge bg-success">Total: 1 items</span>
+                <span class="badge bg-success">Total: <?php echo count($products); ?> items</span>
             </div>
         </div>
 
@@ -127,26 +150,31 @@ ob_start();
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>P001</td>
-                        <td>Premium Weighted Blanket</td>
-                        <td>RM 129.00</td>
-                        <td>SleepWell</td>
-                        <td>
-                            <a href="#" class="btn btn-sm btn-warning">
-                                <i class="bi bi-pencil"></i>
-                            </a>
-                            <button type="button" class="btn btn-sm btn-info text-white">
-                                <i class="bi bi-image"></i>
-                            </button>
-                            <a href="#" class="btn btn-sm btn-danger">
-                                <i class="bi bi-trash"></i>
-                            </a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td colspan="5" class="text-center">No products found</td>
-                    </tr>
+                    <?php if (!empty($products)): ?>
+                        <?php foreach ($products as $product): ?>
+                            <tr>
+                                <td><?php echo htmlspecialchars($product['fld_product_num']); ?></td>
+                                <td><?php echo htmlspecialchars($product['fld_product_name']); ?></td>
+                                <td>$<?php echo number_format((float)$product['fld_product_price'], 2); ?></td>
+                                <td><?php echo htmlspecialchars($product['fld_product_brand']); ?></td>
+                                <td>
+                                    <a href="<?= BASE_URL; ?>productcontroller/edit/<?php echo htmlspecialchars($product['fld_product_num']); ?>" class="btn btn-sm btn-warning">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <button type="button" class="btn btn-sm btn-info text-white">
+                                        <i class="bi bi-image"></i>
+                                    </button>
+                                    <a href="<?= BASE_URL ?>productcontroller/delete/<?= $product['fld_product_num'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure to delete?');">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <tr>
+                            <td colspan="5" class="text-center">No products found</td>
+                        </tr>
+                    <?php endif; ?>
                 </tbody>
             </table>
         </div>

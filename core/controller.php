@@ -11,6 +11,7 @@ class Controller {
         extract($data);
         require "views/$view.php";
     }
+    
 }
- 
+
 ?>
