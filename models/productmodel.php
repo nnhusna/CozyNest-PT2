@@ -98,7 +98,7 @@ public function update($data) {
     $stmt->bindValue(':product_brand', $product_brand, PDO::PARAM_STR);
     $stmt->bindValue(':product_color', $product_color, PDO::PARAM_STR);
     $stmt->bindValue(':product_weight', $product_weight, PDO::PARAM_STR);
-    $stmt->bindValue(':product_qu/antity', $product_quantity, PDO::PARAM_INT);
+    $stmt->bindValue(':product_quantity', $product_quantity, PDO::PARAM_INT);
     $stmt->bindValue(':product_image', $product_image, PDO::PARAM_STR);
 
     $result = $stmt->execute();

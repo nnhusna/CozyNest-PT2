@@ -1,7 +1,7 @@
 <?php
 ob_start();
 ?>
- 
+
 <div class="card shadow border-0 border-start border-5 border-primary mb-4">
     <div class="card-body">
         <h2 class="mb-1">Customers</h2>
@@ -11,12 +11,12 @@ ob_start();
 
 <div class="card shadow-sm mb-4">
     <div class="card-body">
- 
+
         <div class="row g-0 align-items-center mb-3">
             <div class="col">
                 <h5 class="mb-0">
                     <i class="bi bi-person-plus text-primary me-2"></i>
-                    Customer Form
+                    <?php echo isset($acustomer) ? 'Edit Customer' : 'Customer Form' ?>
                 </h5>
                 <small class="text-muted">Fill in the details of a customer</small>
             </div>
@@ -24,44 +24,56 @@ ob_start();
                 <span class="badge bg-primary">* Required fields</span>
             </div>
         </div>
-         
+
         <hr>
- 
-        <form action="" method="post" class="needs-validation" novalidate>
+
+        <form action="<?= BASE_URL ?>customercontroller/<?= isset($acustomer) ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
+            <?php if (isset($acustomer)): ?>
+                <input type="hidden" name="original_customer_num" value="<?php echo htmlspecialchars($acustomer['fld_customer_num']); ?>">
+            <?php endif; ?>
             <div class="row g-3">
                 <div class="col-md-3">
                     <label for="customer_num" class="form-label">Customer ID <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="customer_num" id="customer_num" type="text" class="form-control" placeholder="Enter Customer ID" value="" required>
+                    <input name="customer_num" id="customer_num" type="text" class="form-control" placeholder="Enter Customer ID" value="<?php echo isset($acustomer) ? htmlspecialchars($acustomer['fld_customer_num']) : ''; ?>" required>
                 </div>
                 <div class="col-md-3">
                     <label for="customer_name" class="form-label">Name <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="customer_name" id="customer_name" type="text" class="form-control" placeholder="Enter Customer Name" value="" required>
+                    <input name="customer_name" id="customer_name" type="text" class="form-control" placeholder="Enter Customer Name" value="<?php echo isset($acustomer) ? htmlspecialchars($acustomer['fld_customer_name']) : ''; ?>" required>
                 </div>
                 <div class="col-md-3">
                     <label for="customer_gender" class="form-label">Gender <span class="text-danger" aria-hidden="true">*</span></label>
-                    <select name="customer_gender" id="customer_gender" class="form-select" required >
+                    <?php
+                    $genders = ['Male', 'Female'];
+                    $selectedGender = $acustomer['fld_customer_gender'] ?? '';
+                    ?>
+
+                    <select name="customer_gender" id="customer_gender" class="form-select" required>
                         <option value="">Select Gender</option>
-                        <option value="Male">Male</option>
-                        <option value="Female">Female</option>
+
+                        <?php foreach ($genders as $gender): ?>
+                            <option value="<?= htmlspecialchars($gender) ?>" <?= $selectedGender === $gender ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($gender) ?>
+                            </option>
+                        <?php endforeach; ?>
                     </select>
                 </div>
                 <div class="col-md-3">
                     <label for="customer_phone" class="form-label">Phone <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input type="text" name="customer_phone" id="customer_phone" class="form-control" placeholder="Enter Phone Number" required>
+                    <input type="text" name="customer_phone" id="customer_phone" class="form-control" placeholder="Enter Phone Number" value="<?php echo isset($acustomer) ? htmlspecialchars($acustomer['fld_customer_phone']) : ''; ?>" required>
                 </div>
- 
+
                 <div class="col-md-3">
                     <label for="register_date" class="form-label">Register Date <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input type="date" name="register_date" id="register_date" class="form-control" placeholder="Select Register Date">
+                    <input type="date" name="register_date" id="register_date" class="form-control" placeholder="Select Register Date" value="<?php echo isset($acustomer) ? htmlspecialchars($acustomer['fld_customer_register_date']) : ''; ?>" required>
                 </div>
- 
+
             </div>
-             
+
             <hr class="mt-4 mb-3">
-             
+
             <div>
-                <button type="submit" name="create" class="btn btn-primary">
-                    <i class="bi bi-save me-1"></i>Create
+                <button type="submit" name="<?= isset($acustomer) ? 'update' : 'create' ?>" class="btn btn-primary">
+                    <i class="bi bi-save me-1"></i><?= isset($acustomer) ? 'Update' : 'Create' ?>
                 </button>
                 <button type="reset" class="btn btn-secondary">
                     <i class="bi bi-arrow-counterclockwise me-1"></i>Clear
@@ -73,7 +85,7 @@ ob_start();
 
 <div class="card shadow-sm">
     <div class="card-body">
-  
+
         <div class="row align-items-center mb-3">
             <div class="col">
                 <h5 class="mb-0">
@@ -83,12 +95,12 @@ ob_start();
                 <small class="text-muted">View and manage all customers</small>
             </div>
             <div class="col-auto">
-                <span class="badge bg-success">Total: 1 items</span>
+                <span class="badge bg-success">Total: <?= count($customers) ?> items</span>
             </div>
         </div>
- 
+
         <hr>
- 
+
         <div class="table-responsive">
             <table class="table table-striped table-hover">
                 <thead class="table-dark">
@@ -101,56 +113,34 @@ ob_start();
                         <th>Actions</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td>C001</td>
-                        <td>Kamelia Halim</td>
-                        <td>Female</td>
-                        <td>011-3456789</td>
-                        <td>21-10-2026</td>
-                        <td>
-                            <a href="#" class="btn btn-sm btn-warning">
-                                <i class="bi bi-pencil"></i>
-                            </a>
-                            <a href="#" class="btn btn-sm btn-danger">
-                                <i class="bi bi-trash"></i>
-                            </a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>C002</td>
-                        <td>Sumayyah Saiful</td>
-                        <td>Female</td>
-                        <td>014-6754234</td>
-                        <td>23-10-2026</td>
-                        <td>
-                            <a href="#" class="btn btn-sm btn-warning">
-                                <i class="bi bi-pencil"></i>
-                            </a>
-                            <a href="#" class="btn btn-sm btn-danger">
-                                <i class="bi bi-trash"></i>
-                            </a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>C003</td>
-                        <td>Farhana Balqis</td>
-                        <td>Female</td>
-                        <td>011-7562234</td>
-                        <td>26-10-2026</td>
-                        <td>
-                            <a href="#" class="btn btn-sm btn-warning">
-                                <i class="bi bi-pencil"></i>
-                            </a>
-                            <a href="#" class="btn btn-sm btn-danger">
-                                <i class="bi bi-trash"></i>
-                            </a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td colspan="6" class="text-center">No customers found</td>
-                    </tr>
-                </tbody>
+                
+<tbody>
+    <?php if (!empty($customers)): ?>
+        <?php foreach ($customers as $customer): ?>
+            <tr>
+                <td><?php echo htmlspecialchars($customer['fld_customer_num']); ?></td>
+                <td><?php echo htmlspecialchars($customer['fld_customer_name']); ?></td>
+                <td><?php echo htmlspecialchars($customer['fld_customer_gender']); ?></td>
+                <td><?php echo htmlspecialchars($customer['fld_customer_phone']); ?></td>
+                <td><?php echo htmlspecialchars($customer['fld_customer_register_date']); ?></td>
+                <td>
+                    <a href="<?= BASE_URL; ?>customercontroller/edit/<?php echo htmlspecialchars($customer['fld_customer_num']); ?>" class="btn btn-sm btn-warning">
+                        <i class="bi bi-pencil"></i>
+                    </a>
+
+                    <a href="<?= BASE_URL ?>customercontroller/delete/<?= urlencode($customer['fld_customer_num']) ?>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure to delete?');">
+                        <i class="bi bi-trash"></i>
+                    </a>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+    <?php else: ?>
+        <tr>
+            <td colspan="6" class="text-center">No customers found</td>
+        </tr>
+    <?php endif; ?>
+</tbody>
+
             </table>
         </div>
     </div>
