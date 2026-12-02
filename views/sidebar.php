@@ -42,7 +42,7 @@
                         </li>
 
                         <li class="nav-item mb-3">
-                            <a href="orders.php" class="text-decoration-none text-white">
+                            <a href="<?= BASE_URL ?>ordercontroller" class="text-decoration-none text-white">
                                 <i class="bi bi-cart-fill me-2"></i>
                                 Orders
                             </a>
