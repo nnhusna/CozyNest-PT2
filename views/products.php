@@ -64,7 +64,28 @@ ob_start();
                 <div class="col-md-3">
                     <label for="product_color" class="form-label">Color <span class="text-danger" aria-hidden="true">*</span></label>
                     <?php
-                    $colors = ['Grey', 'Beige', 'Pink', 'Blue', 'Lavender'];
+                    $colors = [
+                        'Charcoal Grey',
+                        'Light Grey',
+                        'Blush Pink',
+                        'Navy Blue',
+                        'Pink',
+                        'Teal Blue',
+                        'Sage Green',
+                        'Lavender',
+                        'Midnight Blue',
+                        'Ice Blue',
+                        'Slate Grey',
+                        'Taupe',
+                        'Beige',
+                        'Cream',
+                        'Charcoal Black',
+                        'Burgundy',
+                        'Ocean Blue',
+                        'Ash Grey',
+                        'Deep Plum',
+                        'Indigo Blue'
+                    ];
                     $selectedColor = $aproduct['fld_product_color'] ?? '';
                     ?>
 
@@ -82,7 +103,7 @@ ob_start();
                 <div class="col-md-3">
                     <label for="product_weight" class="form-label">Weight <span class="text-danger" aria-hidden="true">*</span></label>
                     <?php
-                    $weights = ['3kg', '5kg', '7kg', '9kg'];
+                    $weights = ['3.2 kg', '5.5 kg', '6.8 kg', '7 kg', '8 kg', '9 kg'];
                     $selectedWeight = $aproduct['fld_product_weight'] ?? '';
                     ?>
 
